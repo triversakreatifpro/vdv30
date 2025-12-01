@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VDV FH UNSRAT - Official Portal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Config Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'vdv-green': '#022c22',   /* Dark Emerald */
+                        'vdv-light-green': '#065f46',
+                        'vdv-gold': '#d4af37',    /* Metallic Gold */
+                        'vdv-accent': '#ef4444',
+                        'vdv-black': '#0a0a0a',
+                    },
+                    fontFamily: {
+                        'serif': ['Cinzel', 'serif'],
+                        'display': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-vdv-black text-gray-100 font-sans antialiased overflow-x-hidden custom-cursor">
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-b from-vdv-green/40 to-vdv-black"></div>
+        <img src="logo.jpg" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] opacity-10 animate-spin-slow blur-sm">
+        <div id="particles" class="absolute inset-0"></div>
+    </div>
+
+    <!-- NAVBAR PREMIUM -->
+    <nav class="fixed w-full z-50 transition-all duration-300 border-b border-white/5 bg-vdv-black/70 backdrop-blur-xl" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <!-- Logo -->
+                <div class="flex items-center gap-4 cursor-pointer group" onclick="app.nav('home')">
+                    <div class="relative w-14 h-14">
+                        <div class="absolute inset-0 bg-vdv-gold rounded-full blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
+                        <img src="logo.jpg" class="relative w-full h-full rounded-full border-2 border-vdv-gold object-cover shadow-2xl">
+                    </div>
+                    <div class="hidden md:block">
+                        <h1 class="text-xl font-serif font-bold text-vdv-gold tracking-widest group-hover:text-white transition">VDV FH UNSRAT</h1>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-[0.3em]">Verein Der Verfahrensrecht</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <button class="nav-link active" onclick="app.nav('home')">Beranda</button>
+                    <button class="nav-link" onclick="app.nav('structure')">Struktur</button>
+                    <button class="nav-link" onclick="app.nav('calendar')">Kalender</button>
+                    <button class="nav-link" onclick="app.nav('prestasi')">Galeri & Prestasi</button>
+                    <button class="nav-link" onclick="app.nav('partners')">Partner</button>
+                    
+                    <!-- Admin Trigger -->
+                    <button onclick="app.adminLogin()" class="ml-4 text-gray-600 hover:text-vdv-gold transition p-2" title="Admin Area">
+                        <i data-lucide="shield" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Login Widget -->
+                <div id="auth-widget" class="flex items-center">
+                    <!-- Injected by JS -->
+                </div>
+
+                 <!-- Mobile Toggle -->
+                 <button class="md:hidden text-vdv-gold" onclick="app.toggleMobile()">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-vdv-gold/20 absolute w-full">
+            <div class="px-4 py-6 space-y-4">
+                <button class="mobile-link" onclick="app.nav('home')">Beranda</button>
+                <button class="mobile-link" onclick="app.nav('structure')">Struktur</button>
+                <button class="mobile-link" onclick="app.nav('calendar')">Kalender Event</button>
+                <button class="mobile-link" onclick="app.nav('prestasi')">Prestasi</button>
+                <button class="mobile-link" onclick="app.nav('partners')">Partnership</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT CONTAINER -->
+    <main class="relative z-10 pt-24 min-h-screen">
+
+        <!-- SECTION: HERO & HOME -->
+        <section id="home" class="page-section animate-enter">
+            <div class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2070')] bg-cover bg-center opacity-20"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-vdv-black via-transparent to-vdv-black"></div>
+                
+                <div class="text-center px-4 max-w-5xl mx-auto relative z-20">
+                    <div class="mb-6 inline-block animate-float">
+                        <span class="px-4 py-2 rounded-full border border-vdv-gold/50 bg-vdv-gold/10 text-vdv-gold text-xs font-bold tracking-[0.2em] uppercase backdrop-blur-md">
+                            Portal Resmi Organisasi
+                        </span>
+                    </div>
+                    <h1 class="text-6xl md:text-8xl font-serif font-black text-white mb-6 leading-tight drop-shadow-2xl">
+                        INTEGRITAS <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-vdv-gold to-yellow-200">PROSEDURAL</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                        Mewujudkan kader yuris yang unggul dalam praktik Hukum Acara, menjunjung tinggi keadilan, dan siap bersaing di kancah nasional.
+                    </p>
+                    
+                    <!-- Realtime Member Stats -->
+                    <div class="flex justify-center gap-8 mb-12">
+                        <div class="glass-card px-6 py-4 rounded-xl text-center">
+                            <h3 class="text-3xl font-bold text-vdv-gold" id="total-members-count">0</h3>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider">Anggota Terdaftar</p>
+                        </div>
+                        <div class="glass-card px-6 py-4 rounded-xl text-center">
+                            <h3 class="text-3xl font-bold text-emerald-400" id="online-members-count">0</h3>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider">Sedang Online</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-center gap-4">
+                        <button onclick="app.nav('prestasi')" class="btn-primary">Lihat Prestasi Kami</button>
+                        <button onclick="app.nav('calendar')" class="btn-secondary">Agenda Terdekat</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visi Misi Highlight -->
+            <div class="max-w-7xl mx-auto px-4 py-20">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="section-heading text-left">Sejarah & Visi</h2>
+                            <div class="w-20 h-1 bg-vdv-gold mt-2"></div>
+                        </div>
+                        <p class="text-gray-400 leading-loose text-justify">
+                            Verein Der Verfahrensrecht (VDV) didirikan sebagai respon atas kebutuhan mahasiswa akan praktik nyata hukum acara. Diinisiasi oleh <strong class="text-white">Kak Ridwan Pasorong, S.H.</strong> dan rekan perintis, VDV telah bertransformasi menjadi inkubator litigator handal.
+                        </p>
+                        <div class="glass-card p-6 border-l-4 border-vdv-gold">
+                            <h4 class="font-serif font-bold text-white mb-2">Visi Organisasi</h4>
+                            <p class="text-sm text-gray-300">"Menjadi barometer organisasi hukum acara yang profesional, berintegritas, dan prestatif di Indonesia Timur."</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-vdv-green/30 p-6 rounded-2xl border border-vdv-green/50 hover:bg-vdv-green/50 transition duration-500">
+                            <i data-lucide="scale" class="w-10 h-10 text-vdv-gold mb-4"></i>
+                            <h4 class="font-bold text-white">Litigasi</h4>
+                            <p class="text-xs text-gray-400 mt-2">Penyusunan Berkas Perkara</p>
+                        </div>
+                        <div class="bg-vdv-green/30 p-6 rounded-2xl border border-vdv-green/50 hover:bg-vdv-green/50 transition duration-500 mt-8">
+                            <i data-lucide="gavel" class="w-10 h-10 text-vdv-gold mb-4"></i>
+                            <h4 class="font-bold text-white">Moot Court</h4>
+                            <p class="text-xs text-gray-400 mt-2">Simulasi Persidangan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: STRUCTURE (TIME TRAVEL) -->
+        <section id="structure" class="page-section hidden animate-enter max-w-7xl mx-auto px-4 py-12">
+            <div class="text-center mb-12">
+                <h2 class="section-heading">Struktur Kepengurusan</h2>
+                <p class="text-gray-400 mt-2">Menelusuri jejak kepemimpinan dari masa ke masa.</p>
+                
+                <!-- Period Selector -->
+                <div class="mt-8 flex justify-center gap-2 flex-wrap">
+                    <button onclick="app.setPeriod(1)" class="period-btn">Periode 1</button>
+                    <button onclick="app.setPeriod(2)" class="period-btn">Periode 2</button>
+                    <button onclick="app.setPeriod(3)" class="period-btn">Periode 3</button>
+                    <button onclick="app.setPeriod(4)" class="period-btn">Periode 4</button>
+                    <button onclick="app.setPeriod(5)" class="period-btn active">Periode 5 (Now)</button>
+                </div>
+            </div>
+
+            <!-- Chart Container -->
+            <div id="org-chart" class="glass-card p-10 rounded-3xl min-h-[600px] relative overflow-hidden">
+                <!-- JS Injects Structure Here -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-vdv-gold"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: CALENDAR -->
+        <section id="calendar" class="page-section hidden animate-enter max-w-6xl mx-auto px-4 py-12">
+            <h2 class="section-heading text-center mb-12">Kalender Organisasi</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Event List -->
+                <div class="col-span-1 space-y-4" id="event-list">
+                    <!-- Event items injected by JS -->
+                </div>
+
+                <!-- Calendar Widget & Detail -->
+                <div class="col-span-2 glass-card p-8 rounded-2xl border border-vdv-gold/20 relative">
+                    <div id="admin-controls-calendar" class="hidden absolute top-4 right-4">
+                        <button onclick="app.adminAddEvent()" class="bg-red-600 text-white text-xs px-3 py-1 rounded hover:bg-red-700">
+                            <i data-lucide="edit" class="inline w-3 h-3 mr-1"></i> Edit Mode
+                        </button>
+                    </div>
+
+                    <div id="event-detail-view" class="text-center h-full flex flex-col items-center justify-center">
+                        <i data-lucide="calendar-days" class="w-20 h-20 text-vdv-gold/30 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white">Pilih Event</h3>
+                        <p class="text-gray-400">Klik salah satu agenda di samping untuk melihat detail.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PRESTASI & GALERI -->
+        <section id="prestasi" class="page-section hidden animate-enter max-w-7xl mx-auto px-4 py-12">
+            <h2 class="section-heading text-center mb-12">Galeri & Jejak Prestasi</h2>
+
+            <!-- Tabs -->
+            <div class="flex justify-center gap-4 mb-10">
+                <button onclick="app.switchGallery('NMCC')" class="gallery-tab active">NMCC & Prestasi</button>
+                <button onclick="app.switchGallery('VR')" class="gallery-tab">Dokumentasi VR</button>
+            </div>
+
+            <div id="gallery-content" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Content Injected via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION: PARTNERS & FINANCE (Admin Only Partial) -->
+        <section id="partners" class="page-section hidden animate-enter max-w-5xl mx-auto px-4 py-12">
+            
+            <!-- Partners -->
+            <div class="mb-16 text-center">
+                <h2 class="section-heading mb-8">Partnership & Sponsorship</h2>
+                <div class="glass-card p-8 rounded-2xl grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-center opacity-70">
+                     <!-- Placeholders for partner logos -->
+                     <div class="h-20 bg-white/10 rounded flex items-center justify-center text-gray-500 font-bold">LAW FIRM A</div>
+                     <div class="h-20 bg-white/10 rounded flex items-center justify-center text-gray-500 font-bold">MEDIA HUKUM</div>
+                     <div class="h-20 bg-white/10 rounded flex items-center justify-center text-gray-500 font-bold">KOPI YURIS</div>
+                     <div class="h-20 bg-white/10 rounded flex items-center justify-center text-gray-500 font-bold">UNSRAT</div>
+                </div>
+            </div>
+
+            <!-- Finance (Bendahara Only) -->
+            <div id="finance-section" class="hidden glass-card p-8 rounded-2xl border-2 border-red-900/50 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-red-900 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">ADMIN AREA</div>
+                <h3 class="text-2xl font-serif font-bold text-white mb-6 flex items-center">
+                    <i data-lucide="wallet" class="mr-3 text-green-400"></i> Laporan Keuangan (Kas VDV)
+                </h3>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-black/40 p-4 rounded-lg border border-green-500/30">
+                        <p class="text-xs text-gray-400 uppercase">Saldo Masuk</p>
+                        <p class="text-2xl font-bold text-green-400">Rp 15.000.000</p>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-lg border border-red-500/30">
+                        <p class="text-xs text-gray-400 uppercase">Pengeluaran</p>
+                        <p class="text-2xl font-bold text-red-400">Rp 4.250.000</p>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-lg border border-vdv-gold/30">
+                        <p class="text-xs text-gray-400 uppercase">Sisa Saldo</p>
+                        <p class="text-2xl font-bold text-vdv-gold">Rp 10.750.000</p>
+                    </div>
+                </div>
+
+                <div class="bg-black/20 p-4 rounded-lg max-h-40 overflow-y-auto text-sm text-gray-300">
+                    <table class="w-full text-left">
+                        <thead class="text-gray-500 border-b border-gray-700">
+                            <tr><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr>
+                        </thead>
+                        <tbody id="finance-table-body">
+                            <!-- JS Inject -->
+                        </tbody>
+                    </table>
+                </div>
+                <button class="mt-4 w-full bg-red-900/50 hover:bg-red-900 text-red-200 py-2 rounded text-sm transition" onclick="alert('Fitur edit keuangan aktif')">
+                    <i data-lucide="plus-circle" class="inline w-3 h-3"></i> Tambah Transaksi
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: LOGIN MODAL -->
+        <section id="login" class="hidden fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="glass-card max-w-md w-full p-8 rounded-3xl border border-vdv-gold/30 shadow-[0_0_50px_rgba(212,175,55,0.2)]">
+                <div class="text-center mb-8">
+                    <img src="logo.jpg" class="w-20 h-20 mx-auto rounded-full border-2 border-vdv-gold mb-4">
+                    <h2 class="text-2xl font-serif font-bold text-white">Login Anggota</h2>
+                    <p class="text-gray-400 text-sm">Masuk untuk tercatat di database VDV.</p>
+                </div>
+                <form onsubmit="app.handleUserLogin(event)" class="space-y-4">
+                    <input type="text" id="login-name" required placeholder="Nama Lengkap (Sesuai KTM)" class="w-full bg-black/50 border border-gray-600 rounded-xl px-4 py-3 text-white focus:border-vdv-gold outline-none">
+                    <button class="w-full bg-vdv-gold hover:bg-yellow-500 text-black font-bold py-3 rounded-xl transition">Masuk Sistem</button>
+                </form>
+                <button onclick="document.getElementById('login').classList.add('hidden')" class="w-full mt-4 text-sm text-gray-500 hover:text-white">Batal</button>
+            </div>
+        </section>
+        
+        <!-- SECTION: DATABASE MEMBER LIST (PUBLIC) -->
+        <section id="member-db" class="page-section hidden animate-enter max-w-4xl mx-auto px-4 py-12">
+            <h2 class="section-heading text-center mb-8">Database Anggota Realtime</h2>
+            <div class="glass-card p-6 rounded-2xl max-h-[500px] overflow-y-auto">
+                <table class="w-full text-left text-gray-300">
+                    <thead class="text-vdv-gold uppercase text-xs border-b border-gray-700 sticky top-0 bg-vdv-black/90">
+                        <tr><th class="py-3">Nama Anggota</th><th class="py-3">Status</th><th class="py-3">Login Terakhir</th></tr>
+                    </thead>
+                    <tbody id="member-table-body">
+                        <!-- JS Injected -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-vdv-gold/20 pt-16 pb-8 mt-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h2 class="text-2xl font-serif font-bold text-white">VDV FH UNSRAT</h2>
+                <p class="text-gray-500 text-sm mt-2 max-w-xs">Jl. Kampus Bahu, Manado, Sulawesi Utara.<br>Gedung Fakultas Hukum.</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <!-- Social Icons with Official Colors -->
+                <a href="https://www.instagram.com/vdv_fhunsrat" target="_blank" class="social-icon group bg-gradient-to-tr from-purple-600 to-pink-600">
+                    <i data-lucide="instagram" class="w-6 h-6 text-white group-hover:scale-110 transition"></i>
+                </a>
+                <a href="https://tiktok.com" target="_blank" class="social-icon group bg-black border border-gray-800">
+                    <svg class="w-6 h-6 text-white group-hover:scale-110 transition fill-white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+                <a href="https://facebook.com" target="_blank" class="social-icon group bg-blue-700">
+                    <i data-lucide="facebook" class="w-6 h-6 text-white group-hover:scale-110 transition"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" class="social-icon group bg-red-600">
+                    <i data-lucide="youtube" class="w-6 h-6 text-white group-hover:scale-110 transition"></i>
+                </a>
+            </div>
+        </div>
+        <div class="text-center text-gray-700 text-xs mt-12">
+            &copy; 2024 VDV FH Unsrat. System by IT Division.
+        </div>
+    </footer>
+
+    <!-- LOGIC SYSTEM -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
